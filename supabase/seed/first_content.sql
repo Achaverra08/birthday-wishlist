@@ -3,7 +3,7 @@ insert into public.wishlist_settings (title) values ('La lista de Andrés');
 
 insert into public.categories (name, intro, has_own_section, position) values
   ('Mi nuevo capítulo', 'Me voy a vivir solo. Esto me ayuda a empezar.', true, 1),
-  ('Tecnología', '', false, 2), ('Accesorios', '', false, 3), ('Entrenamiento', '', false, 4), ('Ropa deportiva', '', false, 5), ('Cabello', '', false, 6);
+  ('Tecnología', '', false, 2), ('Accesorios', '', false, 3), ('Entrenamiento', '', false, 4), ('Ropa deportiva', '', false, 5), ('Cabello', '', false, 6), ('Cuidado de la piel', '', false, 7);
 
 with new_gifts (position, name, description, approx_price, specs, purchase_url, category, priority, savings_goal, savings_current, photo, alt) as (values
   (1, 'Apple Watch SE 3', 'Lo consigo por US$ 270 y ya empecé a ahorrar. Cualquier aporte me acerca.', null::int,
@@ -31,7 +31,10 @@ with new_gifts (position, name, description, approx_price, specs, purchase_url, 
    'https://surtimoscosmeticos.co/wp-content/uploads/2026/02/tratamiento2en1crespoflowsheis.png', 'Tarro de Crespo Flow'),
   (13, 'Gel Cantu para rizos', '', 44900, '[{"label":"Tamaño","value":"524 g"}]', 'https://www.exito.com/gel-para-cabello-rizado-cantu-strengthening-styling-gel-with-jamaican-black-castor-oil-101006400-mp/p', 'Cabello', 'low', null, 0,
    'https://exitocol.vtexassets.com/arquivos/ids/23415977/gel-cantu-rizos-strengthening-styling-gel-with-jamaican-black-castor-oil.jpg?v=638560485774130000', 'Gel Cantu'),
-  (14, 'Cremas para rizos', '', null, '[]', null, 'Cabello', 'low', null, 0, null, null)
+  (14, 'Cremas para rizos', '', null, '[]', null, 'Cabello', 'low', null, 0, null, null),
+  (15, 'Protector solar La Roche-Posay Anthelios', 'El UV Mune 400 Control Grasa, para piel mixta a grasa.', 137900, '[{"label":"Protección","value":"SPF 50"},{"label":"Tamaño","value":"50 ml"}]',
+   'https://www.farmatodo.com.co/producto/278450698-protector-solar-la-roche-posay-anthelios-uv-mune-400-control-grasa-spf50-x-50-ml', 'Cuidado de la piel', 'low', null, 0,
+   'https://product-images.farmatodo.com/zAz3cLVXHTCHb38-Qjc92i4P0cdIbICqzmjC-t_WcPque-q4WnJnh4xqS6jg-vGMdZEjigCowbwD8UjmYMcTngAb0YQddelu4P8jf-HX9VudPYY45Q=s800-rw', 'Protector solar Anthelios')
 ), inserted as (
   insert into public.gifts (position, name, description, approx_price, specs, purchase_url, category_id, priority, savings_goal, savings_current)
   select g.position, g.name, g.description, g.approx_price, g.specs, g.purchase_url, c.id, g.priority::public.gift_priority, g.savings_goal, g.savings_current
