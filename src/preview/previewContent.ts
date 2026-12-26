@@ -1,0 +1,76 @@
+import type { AdminGift, Category, PaymentMethod, WishlistSettings } from '../wishlist/model'
+
+/**
+ * Contenido para revisar el diseño con `npm run dev`. No entra en la versión publicada.
+ * Los regalos son los reales de Andrés y pasan a la base de datos en la Etapa 4.
+ * Los corchetes marcan lo que falta. Precios consultados el 26 de diciembre de 2026.
+ */
+export const previewSettings: WishlistSettings = {
+  title: 'La lista de Andrés',
+  intro: 'Cumpleaños el [fecha]',
+  message: '[Tu mensaje de cumpleaños: dos o tres frases tuyas para quien abre la lista.]',
+}
+
+export const previewCategories: Category[] = [
+  { id: 'tech', name: 'Tecnología', intro: '', hasOwnSection: false },
+  { id: 'accessories', name: 'Accesorios', intro: '', hasOwnSection: false },
+  { id: 'training', name: 'Entrenamiento', intro: '', hasOwnSection: false },
+  { id: 'sportswear', name: 'Ropa deportiva', intro: '', hasOwnSection: false },
+  { id: 'home', name: 'Mi nuevo capítulo', intro: 'Me voy a vivir solo. Esto me ayuda a empezar.', hasOwnSection: true },
+]
+
+const gift = (id: string, name: string, over: Partial<AdminGift>): AdminGift => ({
+  id, name, description: '', approxPrice: null, specs: [], purchaseUrl: null, categoryId: 'sportswear',
+  priority: 'medium', photos: [], savings: null, isPublished: true, status: 'available', reservation: null, ...over,
+})
+
+const brands = { label: 'Marcas', value: 'Leonisa, Adidas, Nike, Greenfit o Shein' }
+
+export const previewGifts: AdminGift[] = [
+  gift('watch', 'Apple Watch SE 3', {
+    description: 'Lo consigo por US$ 270 y ya empecé a ahorrar. Cualquier aporte me acerca.',
+    savings: { goal: 914000, saved: 500000 }, categoryId: 'tech', priority: 'high',
+    specs: [{ label: 'Tamaño', value: '44 mm' }, { label: 'Conexión', value: 'GPS + Cellular' }],
+    photos: [{ url: 'https://mac-center.com/cdn/shop/files/IMG-18077685_m_jpeg_1_d36c813d-9c79-44f8-9c77-8d0b30ca9028.jpg?v=1757465919', alt: 'Apple Watch SE 3 color medianoche' }],
+  }),
+  gift('macbook', 'MacBook Air', {
+    description: 'Me sirve con chip M4 o M5. El precio y el enlace son del M5 de 13 pulgadas con 512 GB.',
+    approxPrice: 6199000, categoryId: 'tech', priority: 'high',
+    specs: [{ label: 'Chip', value: 'M4 o M5' }],
+    purchaseUrl: 'https://co.tiendasishop.com/products/macbook-air-de-13-pulgadas-mdhe4e-a',
+    photos: [{ url: 'https://co.tiendasishop.com/cdn/shop/files/IMG-19266113_m_jpeg_1_6a741c30-0d41-46f2-8f1e-3ddaa86c5ef8.jpg?v=1772750902', alt: 'MacBook Air de 13 pulgadas' }],
+  }),
+  gift('casio', 'Reloj Casio MTP-VT03L-1B', {
+    description: 'Análogo, con correa de cuero negro.',
+    approxPrice: 239900, categoryId: 'accessories',
+    specs: [{ label: 'Color', value: 'Negro' }, { label: 'Correa', value: 'Cuero' }],
+    purchaseUrl: 'https://www.falabella.com.co/falabella-co/product/161367518/reloj-casio-para-hombre-mtp-vt03l-1b-analogo-en-cuero-negro/161367519',
+    photos: [{ url: 'https://media.falabella.com/falabellaCO/161367519_01/w=1200,h=1200,fit=pad', alt: 'Reloj Casio negro con correa de cuero' }],
+  }),
+  gift('cap', 'Gorra Adidas CLIMACOOL Sport Trucker', {
+    approxPrice: 149950, categoryId: 'accessories',
+    specs: [{ label: 'Color', value: 'Negro' }, { label: 'Referencia', value: 'JE3926' }],
+    purchaseUrl: 'https://www.adidas.co/gorra-climacool-sport-trucker/JE3926.html',
+    photos: [{ url: 'https://assets.adidas.com/images/c_fill,g_auto,w_1200,h_630,f_auto,q_auto/w_500,f_auto,q_auto/caa3f99fb170492db9bf6878ea4fdd51_9366/Gorra_CLIMACOOL_Sport_Trucker_Negro_JE3926_27_model.jpg', alt: 'Gorra Adidas negra' }],
+  }),
+  gift('airfryer', 'Airfryer IMUSA Max 5 L digital', {
+    approxPrice: 279900, categoryId: 'home',
+    specs: [{ label: 'Capacidad', value: '5 litros' }, { label: 'Color', value: 'Negro' }],
+    purchaseUrl: 'https://www.imusa.com.co/freidora-aire-imusa-max-5-l-digital/p',
+    photos: [{ url: 'https://groupesebcol.vteximg.com.br/arquivos/ids/169863/5861035468-1.jpg?v=638780416482400000', alt: 'Airfryer IMUSA negra' }],
+  }),
+  gift('mat', 'Mat de yoga o pilates', {
+    description: 'En Mercado Libre suele haber promociones. Si no, en Amazon.',
+    approxPrice: 60000, categoryId: 'training',
+    purchaseUrl: 'https://listado.mercadolibre.com.co/tapete-para-yoga-y-pilates',
+  }),
+  gift('shoes', 'Tenis deportivos', { specs: [{ label: 'Talla', value: '40-41' }, { label: 'Marcas', value: 'Adidas o Nike' }] }),
+  gift('tops', 'Tops deportivos', { specs: [{ label: 'Talla', value: 'S' }, brands] }),
+  gift('bottoms', 'Bottoms deportivos', { specs: [{ label: 'Talla', value: 'S o M' }, brands] }),
+  gift('socks', 'Medias deportivas', { priority: 'low', specs: [{ label: 'Talla de calzado', value: '40-41' }, brands] }),
+]
+
+export const previewPaymentMethods: PaymentMethod[] = [{
+  id: 'p1', provider: '[Banco]', accountType: '[Tipo de cuenta]', accountNumber: '[Número de cuenta]',
+  holderName: '[Nombre del titular]', qrUrl: null, isVisible: true,
+}]
