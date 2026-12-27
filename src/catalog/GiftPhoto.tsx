@@ -18,9 +18,9 @@ interface GiftPhotoProps { photo?: GiftPhotoData; shape: string; tied?: boolean;
 export const GiftPhoto = ({ photo, shape, tied = false, animated = false }: GiftPhotoProps) => {
   const [brokenUrl, setBrokenUrl] = useState('')
   return (
-  <div className={`relative overflow-hidden bg-photo ${shape}`}>
+  <div className={`gift-photo relative overflow-hidden bg-photo ${shape}`}>
     {photo && photo.url !== brokenUrl
-      ? <img src={photo.url} alt={photo.alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setBrokenUrl(photo.url)} className="size-full object-cover" />
+      ? <img src={photo.url} alt={photo.alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setBrokenUrl(photo.url)} className="gift-image size-full object-cover" />
       : <span role="img" aria-label="Sin foto todavía" className="grid size-full place-items-center text-edge"><Gift aria-hidden="true" strokeWidth={1} className="size-1/4 min-h-6 min-w-6 max-w-20" /></span>}
     {tied && <Cord animated={animated} />}
   </div>

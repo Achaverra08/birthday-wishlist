@@ -1,4 +1,4 @@
-import type { ComponentType, ReactNode } from 'react'
+import { lazy, Suspense, type ComponentType, type ReactNode } from 'react'
 import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from 'react-router'
 import { AdminLayout } from '../admin/AdminLayout'
 import { CategoriesPage } from '../admin/categories/CategoriesPage'
@@ -12,6 +12,8 @@ import { PublicPage } from '../catalog/PublicPage'
 
 type Provider = ComponentType<{ children: ReactNode }>
 export interface Providers { PublicProvider: Provider; SessionProvider: Provider; AdminProvider: Provider }
+
+const StyleLab = lazy(() => import('../style-lab/StyleLab'))
 
 const NotFound = () => (
   <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center gap-4 px-6">
@@ -30,6 +32,7 @@ export const App = ({ PublicProvider, SessionProvider, AdminProvider }: Provider
   <BrowserRouter basename={import.meta.env.BASE_URL}>
     <Routes>
       <Route path="/" element={<PublicProvider><PublicPage /></PublicProvider>} />
+      <Route path="/estilos" element={<PublicProvider><Suspense fallback={null}><StyleLab /></Suspense></PublicProvider>} />
       <Route path="/admin" element={<SessionProvider><Outlet /></SessionProvider>}>
         <Route path="entrar" element={<SignInPage />} />
         <Route element={<RequireAdmin><AdminProvider><AdminLayout /></AdminProvider></RequireAdmin>}>

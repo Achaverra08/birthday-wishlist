@@ -1,8 +1,8 @@
 import type { ButtonHTMLAttributes } from 'react'
 
 const looks = {
-  primary: 'min-h-12 px-6 bg-ink text-ivory hover:bg-gold-ink',
-  outline: 'min-h-12 px-5 border border-ink hover:bg-photo',
+  primary: 'btn btn-primary min-h-12 px-6 bg-ink text-ivory hover:bg-gold-ink',
+  outline: 'btn btn-outline min-h-12 px-5 border border-ink hover:bg-photo',
   quiet: 'min-h-11 px-3.5 text-[15px] border border-line hover:border-ink',
   danger: 'min-h-11 px-3.5 text-[15px] border border-danger text-danger hover:bg-danger hover:text-ivory',
 }

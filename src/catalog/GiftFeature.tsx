@@ -7,7 +7,7 @@ import { GiftPhoto } from './GiftPhoto'
 interface GiftFeatureProps { gift: PublicGift; categoryName?: string; canContribute: boolean; onChoose: () => void }
 
 export const GiftFeature = ({ gift, categoryName, canContribute, onChoose }: GiftFeatureProps) => (
-  <article className="grid items-start gap-8 md:grid-cols-[3fr_2fr] md:gap-12">
+  <article className="gift-feature grid items-start gap-8 md:grid-cols-[3fr_2fr] md:gap-12">
     <GiftPhoto photo={gift.photos[0]} shape="aspect-[5/4]" tied={!gift.isAvailable} />
     <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">

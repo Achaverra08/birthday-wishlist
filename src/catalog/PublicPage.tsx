@@ -29,7 +29,7 @@ export const PublicPage = () => {
     <>
       <div className="mx-auto max-w-[1168px] px-6">
         <header className="flex flex-wrap items-end gap-x-16 gap-y-8 pt-14 pb-12">
-          <h1 className="flex-[999_1_460px] text-[clamp(3.5rem,9vw,4.5rem)] leading-[1.02] tracking-tight">{settings.title}</h1>
+          <h1 className="hero-title flex-[999_1_460px] text-[clamp(3.5rem,9vw,4.5rem)] leading-[1.02] tracking-tight">{settings.title}</h1>
           <div className="flex flex-[1_1_300px] flex-col gap-3">
             {settings.message && <p className="max-w-[42ch] text-lg whitespace-pre-line">{settings.message}</p>}
             {settings.intro && <p className="text-muted">{settings.intro}</p>}

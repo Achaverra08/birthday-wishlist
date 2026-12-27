@@ -6,7 +6,7 @@ import { GiftPhoto } from './GiftPhoto'
 interface GiftCardProps { gift: PublicGift; canContribute: boolean; onChoose: () => void }
 
 export const GiftCard = ({ gift, canContribute, onChoose }: GiftCardProps) => (
-  <article className="flex flex-col gap-4">
+  <article className="gift-card flex flex-col gap-4">
     <GiftPhoto photo={gift.photos[0]} shape="aspect-square" tied={!gift.isAvailable} />
     <div className="flex flex-col gap-1">
       <h3 className="text-2xl leading-tight break-words">{gift.name}</h3>

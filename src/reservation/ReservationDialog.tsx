@@ -46,7 +46,7 @@ export const ReservationDialog = ({ gift, categoryName, onClose }: Props) => {
 
   return (
     <dialog ref={dialog} onClose={onClose} aria-label={`Apartar ${gift.name}`}
-      className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-ivory text-ink md:m-auto md:h-auto md:max-h-[90dvh] md:max-w-[920px]">
+      className="reservation-dialog m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-ivory text-ink md:m-auto md:h-auto md:max-h-[90dvh] md:max-w-[920px]">
       <div className="grid min-h-full grid-rows-[auto_1fr] md:grid-cols-2 md:grid-rows-1">
         <GiftPhoto photo={gift.photos[0]} shape="h-64 md:h-full md:min-h-[560px]" tied={step === 'reserved'} animated />
         <div className="flex flex-col gap-5 p-6 md:p-10">
