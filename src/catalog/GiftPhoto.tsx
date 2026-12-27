@@ -15,7 +15,7 @@ const Cord = ({ animated }: { animated: boolean }) => (
 
 interface GiftPhotoProps { photo?: GiftPhotoData; shape: string; tied?: boolean; animated?: boolean }
 
-/** La foto completa sobre un fondo claro igual para todas: el blanco o gris de cada tienda se aclara y se funde con él. */
+/** La foto completa sobre un fondo claro igual para todas: el blanco de cada tienda se funde con él. */
 export const GiftPhoto = ({ photo, shape, tied = false, animated = false }: GiftPhotoProps) => {
   const [brokenUrl, setBrokenUrl] = useState('')
   const hasPhoto = photo && photo.url !== brokenUrl
@@ -23,7 +23,7 @@ export const GiftPhoto = ({ photo, shape, tied = false, animated = false }: Gift
     <div className={`relative isolate overflow-hidden ${hasPhoto ? 'bg-plinth' : 'bg-[#211f1b]'} ${shape}`}>
       {hasPhoto
         ? <img src={photo.url} alt={photo.alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setBrokenUrl(photo.url)}
-            className={`gift-image absolute inset-0 size-full object-contain brightness-110 mix-blend-multiply ${tied && !animated ? 'opacity-45' : ''}`} />
+            className={`gift-image absolute inset-0 size-full object-contain mix-blend-multiply ${tied && !animated ? 'opacity-45' : ''}`} />
         : <span role="img" aria-label="Sin foto todavía" className="grid size-full place-items-center text-gold"><Gift aria-hidden="true" strokeWidth={1} className="size-1/4 min-h-6 min-w-6 max-w-20" /></span>}
       {tied && <Cord animated={animated} />}
     </div>

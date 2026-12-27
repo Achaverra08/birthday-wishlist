@@ -51,7 +51,7 @@ export const previewGifts: AdminGift[] = [
     approxPrice: 149950, categoryId: 'accessories',
     specs: [{ label: 'Color', value: 'Negro' }, { label: 'Referencia', value: 'JE3926' }],
     purchaseUrl: 'https://www.adidas.co/gorra-climacool-sport-trucker/JE3926.html',
-    photos: [{ url: 'https://assets.adidas.com/images/c_crop,g_north,w_0.42,h_0.42/w_1000,f_auto,q_auto/caa3f99fb170492db9bf6878ea4fdd51_9366/Gorra_CLIMACOOL_Sport_Trucker_Negro_JE3926_27_model.jpg', alt: 'Gorra Adidas negra' }],
+    photos: [{ url: 'https://assets.adidas.com/images/c_crop,g_north,w_0.42,h_0.42/w_1000,f_auto,q_auto,e_brightness:10/caa3f99fb170492db9bf6878ea4fdd51_9366/Gorra_CLIMACOOL_Sport_Trucker_Negro_JE3926_27_model.jpg', alt: 'Gorra Adidas negra' }],
   }),
   gift('airfryer', 'Airfryer IMUSA Max 5 L digital', {
     approxPrice: 279900, categoryId: 'home',
@@ -65,9 +65,9 @@ export const previewGifts: AdminGift[] = [
     purchaseUrl: 'https://listado.mercadolibre.com.co/tapete-para-yoga-y-pilates',
   }),
   gift('shoes', 'Tenis deportivos', { photos: [{ url: 'https://media.falabella.com/falabellaCO/73651994_1/w=1200,h=1200,fit=pad', alt: 'Tenis Adidas negros' }], specs: [{ label: 'Talla', value: '40-41' }, { label: 'Marcas', value: 'Adidas o Nike' }] }),
-  gift('tops', 'Tops deportivos', { photos: [{ url: 'https://assets.adidas.com/images/c_crop,g_center,w_0.64,h_0.64/w_1000,f_auto,q_auto/033931cd7c494639b57497ee0ab6a4f2_9366/CAMISETA_SIN_MANGAS_WORKOUT_ESSENTIALS_FEELREADY_Negro_KA3523_000_plp_model.jpg', alt: 'Camiseta Adidas negra' }], specs: [{ label: 'Talla', value: 'S' }, brands] }),
-  gift('bottoms', 'Bottoms deportivos', { photos: [{ url: 'https://assets.adidas.com/images/c_crop,g_north,w_0.6,h_0.6/w_1000,f_auto,q_auto/6e35ea71a8ea4c6ea7f77b730eb54bd5_9366/Licras_cortas_TECHFIT_Compression_Training_Negro_IN5591_000_plp_model.jpg', alt: 'Licra corta Adidas negra' }], specs: [{ label: 'Talla', value: 'S o M' }, brands] }),
-  gift('socks', 'Medias deportivas', { photos: [{ url: 'https://assets.adidas.com/images/w_1000,f_auto,q_auto/53288741bb4d48ae9dc419b05d131ecd_9366/Medias_Tobilleras_Performance_CLIMACOOL_Acolchadas_3_Pares_Negro_JC6446_00_plp_standard.jpg', alt: 'Medias Adidas negras' }], priority: 'low', specs: [{ label: 'Talla de calzado', value: '40-41' }, brands] }),
+  gift('tops', 'Tops deportivos', { photos: [{ url: 'https://assets.adidas.com/images/c_crop,g_center,w_0.64,h_0.64/w_1000,f_auto,q_auto,e_brightness:10/033931cd7c494639b57497ee0ab6a4f2_9366/CAMISETA_SIN_MANGAS_WORKOUT_ESSENTIALS_FEELREADY_Negro_KA3523_000_plp_model.jpg', alt: 'Camiseta Adidas negra' }], specs: [{ label: 'Talla', value: 'S' }, brands] }),
+  gift('bottoms', 'Bottoms deportivos', { photos: [{ url: 'https://assets.adidas.com/images/c_crop,g_north,w_0.6,h_0.6/w_1000,f_auto,q_auto,e_brightness:10/6e35ea71a8ea4c6ea7f77b730eb54bd5_9366/Licras_cortas_TECHFIT_Compression_Training_Negro_IN5591_000_plp_model.jpg', alt: 'Licra corta Adidas negra' }], specs: [{ label: 'Talla', value: 'S o M' }, brands] }),
+  gift('socks', 'Medias deportivas', { photos: [{ url: 'https://assets.adidas.com/images/w_1000,f_auto,q_auto,e_brightness:10/53288741bb4d48ae9dc419b05d131ecd_9366/Medias_Tobilleras_Performance_CLIMACOOL_Acolchadas_3_Pares_Negro_JC6446_00_plp_standard.jpg', alt: 'Medias Adidas negras' }], priority: 'low', specs: [{ label: 'Talla de calzado', value: '40-41' }, brands] }),
 ]
 
 export const previewPaymentMethods: PaymentMethod[] = [{
