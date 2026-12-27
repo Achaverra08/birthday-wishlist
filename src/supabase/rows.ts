@@ -1,4 +1,4 @@
-import type { AdminGift, Category, GiftDraft, GiftSpec, GiftStatus, PaymentMethod, Priority, PublicGift } from '../wishlist/model'
+import type { AdminGift, Category, GiftDraft, GiftSpec, GiftStatus, PaymentMethod, Priority, PublicGift, PurchaseOption } from '../wishlist/model'
 
 /** Forma de las filas que devuelve Supabase y su traducción al lenguaje de la app. */
 export interface GiftRowData {
@@ -7,7 +7,7 @@ export interface GiftRowData {
   description: string
   approx_price: number | null
   specs: GiftSpec[]
-  purchase_url: string | null
+  purchase_options: PurchaseOption[]
   category_id: string | null
   priority: Priority
   is_published: boolean
@@ -26,7 +26,7 @@ export interface PaymentRowData {
   holder_name: string; qr_url: string | null; is_visible: boolean
 }
 
-export const GIFT_COLUMNS = 'id,name,description,approx_price,specs,purchase_url,category_id,priority,is_published,savings_goal,savings_current,is_available,gift_photos(url,alt,position)'
+export const GIFT_COLUMNS = 'id,name,description,approx_price,specs,purchase_options,category_id,priority,is_published,savings_goal,savings_current,is_available,gift_photos(url,alt,position)'
 export const ADMIN_GIFT_COLUMNS = `${GIFT_COLUMNS},status,reservations(guest_name,guest_contact,released_at)`
 export const CATEGORY_COLUMNS = 'id,name,intro,has_own_section'
 export const PAYMENT_COLUMNS = 'id,provider,account_type,account_number,holder_name,qr_url,is_visible'
@@ -37,7 +37,7 @@ const toGift = (row: GiftRowData): Omit<PublicGift, 'isAvailable'> => ({
   description: row.description,
   approxPrice: row.approx_price,
   specs: row.specs,
-  purchaseUrl: row.purchase_url,
+  purchaseOptions: row.purchase_options,
   categoryId: row.category_id,
   priority: row.priority,
   savings: row.savings_goal === null ? null : { goal: row.savings_goal, saved: row.savings_current },
@@ -61,7 +61,7 @@ export const fromDraft = (draft: GiftDraft) => ({
   description: draft.description.trim(),
   approx_price: draft.approxPrice,
   specs: draft.specs,
-  purchase_url: draft.purchaseUrl,
+  purchase_options: draft.purchaseOptions,
   category_id: draft.categoryId,
   priority: draft.priority,
   is_published: draft.isPublished,

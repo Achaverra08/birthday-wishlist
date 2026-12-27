@@ -1,4 +1,4 @@
-import type { PublicGift } from '../wishlist/model'
+import { formatPesos, type PublicGift, type PurchaseOption } from '../wishlist/model'
 
 export const GiftSpecs = ({ gift, categoryName }: { gift: PublicGift; categoryName?: string }) => {
   const rows = categoryName ? [...gift.specs, { label: 'Categoría', value: categoryName }] : gift.specs
@@ -12,8 +12,21 @@ export const GiftSpecs = ({ gift, categoryName }: { gift: PublicGift; categoryNa
   )
 }
 
-export const StoreLink = ({ url }: { url: string | null }) => url && (
-  <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-champagne underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold">
-    Ver en la tienda
-  </a>
-)
+const storeLink = 'text-champagne underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold'
+
+export const PurchaseOptions = ({ options }: { options: PurchaseOption[] }) => {
+  if (options.length === 0) return null
+  return (
+    <div className="flex flex-col">
+      <h4 className="pb-1 text-muted">Dónde comprarlo</h4>
+      <ul>
+        {options.map(({ label, url, price }) => (
+          <li key={url + label} className="flex items-baseline justify-between gap-5 border-b border-line">
+            <a href={url} target="_blank" rel="noopener noreferrer" className={`min-w-0 py-2.5 break-words ${storeLink}`}>{label}</a>
+            {price !== null && <span className="shrink-0 text-muted tabular-nums">{formatPesos(price)}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

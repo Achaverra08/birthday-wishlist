@@ -1,10 +1,10 @@
 import { X } from 'lucide-react'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { GiftSpecs, StoreLink } from '../catalog/GiftDetails'
+import { GiftSpecs, PurchaseOptions } from '../catalog/GiftDetails'
 import { GiftPhoto } from '../catalog/GiftPhoto'
 import { Button } from '../design-system/Button'
 import { TextField } from '../design-system/Field'
-import { formatApproxPrice, type PublicGift, type ReservationOutcome } from '../wishlist/model'
+import { describePrice, type PublicGift, type ReservationOutcome } from '../wishlist/model'
 import { usePublicWishlist } from '../wishlist/WishlistContext'
 import { Celebration } from './Celebration'
 
@@ -63,12 +63,12 @@ export const ReservationDialog = ({ gift, categoryName, onClose }: Props) => {
           {!settled && <>
             <div className="flex flex-col gap-1">
               <h2 className="text-3xl leading-tight break-words">{gift.name}</h2>
-              <p className="text-muted tabular-nums">{formatApproxPrice(gift.approxPrice)}</p>
+              <p className="text-muted tabular-nums">{describePrice(gift)}</p>
             </div>
             {gift.priority !== 'high' && <>
               {gift.description && <p className="whitespace-pre-line">{gift.description}</p>}
               <GiftSpecs gift={gift} categoryName={categoryName} />
-              <StoreLink url={gift.purchaseUrl} />
+              <PurchaseOptions options={gift.purchaseOptions} />
             </>}
             <form onSubmit={submit} className="flex flex-1 flex-col gap-4">
               <TextField label="Tu nombre" name="name" autoComplete="name" required minLength={2} maxLength={80} />
@@ -84,7 +84,7 @@ export const ReservationDialog = ({ gift, categoryName, onClose }: Props) => {
             <Message title="Regalo apartado">
               <p className="text-lg">Gracias. {gift.name} queda a tu nombre y nadie más podrá elegirlo.</p>
               <p className="text-muted">Si cambias de idea, escríbele a Andrés para que lo libere.</p>
-              <StoreLink url={gift.purchaseUrl} />
+              <PurchaseOptions options={gift.purchaseOptions} />
               <Button look="primary" onClick={close}>Volver a la lista</Button>
             </Message>
           )}

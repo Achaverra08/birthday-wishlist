@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { GiftPhoto } from '../../catalog/GiftPhoto'
 import { Button, buttonClass } from '../../design-system/Button'
 import { ConfirmButton } from '../../design-system/ConfirmButton'
-import { formatApproxPrice, formatPesos, PRIORITIES, type AdminGift } from '../../wishlist/model'
+import { describePrice, formatPesos, PRIORITIES, type AdminGift } from '../../wishlist/model'
 import { useAdminWishlist } from '../../wishlist/WishlistContext'
 
 const statuses = {
@@ -20,7 +20,7 @@ export const GiftRow = ({ gift }: { gift: AdminGift }) => {
         <div className="shrink-0"><GiftPhoto photo={gift.photos[0]} shape="size-14" /></div>
         <div className="min-w-0">
           <p className="font-semibold break-words">{gift.name}</p>
-          <p className="text-[15px] text-muted">{gift.savings ? `Meta: ${formatPesos(gift.savings.saved)} de ${formatPesos(gift.savings.goal)}` : formatApproxPrice(gift.approxPrice)}{!gift.isPublished && '. Oculto'}</p>
+          <p className="text-[15px] text-muted">{gift.savings ? `Meta: ${formatPesos(gift.savings.saved)} de ${formatPesos(gift.savings.goal)}` : describePrice(gift)}{!gift.isPublished && '. Oculto'}</p>
         </div>
       </div>
       <div className="flex gap-x-5 lg:contents">

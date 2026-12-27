@@ -1,6 +1,6 @@
 import { Button } from '../design-system/Button'
 import { Reveal } from '../design-system/Reveal'
-import { formatApproxPrice, type PublicGift } from '../wishlist/model'
+import { describePrice, type PublicGift } from '../wishlist/model'
 import { ContributeAction, SavingsProgress } from '../savings/SavingsGoal'
 import { Availability } from './Availability'
 import { GiftPhoto } from './GiftPhoto'
@@ -15,7 +15,7 @@ export const GiftCard = ({ gift, canContribute, onChoose }: GiftCardProps) => (
         <Availability isAvailable={gift.isAvailable} isSavingsGoal={gift.savings !== null} />
         <div className="flex flex-col gap-2">
           <h3 className="text-2xl leading-tight break-words">{gift.name}</h3>
-          {!gift.savings && <p className="text-muted tabular-nums">{formatApproxPrice(gift.approxPrice)}</p>}
+          {!gift.savings && <p className="text-muted tabular-nums">{describePrice(gift)}</p>}
         </div>
         {gift.savings && <SavingsProgress savings={gift.savings} />}
         {gift.isAvailable && (

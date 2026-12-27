@@ -12,6 +12,8 @@ export interface Category {
 /** Regalo al que aportan varias personas. Montos en pesos. */
 export interface Savings { goal: number; saved: number }
 export interface GiftSpec { label: string; value: string }
+/** Un lugar donde comprar el regalo. Precio en pesos. */
+export interface PurchaseOption { label: string; url: string; price: number | null }
 export interface GiftPhotoData { url: string; alt: string }
 
 /** Lo único que un invitado puede conocer de un regalo. */
@@ -21,7 +23,7 @@ export interface PublicGift {
   description: string
   approxPrice: number | null
   specs: GiftSpec[]
-  purchaseUrl: string | null
+  purchaseOptions: PurchaseOption[]
   categoryId: string | null
   priority: Priority
   photos: GiftPhotoData[]
@@ -61,5 +63,9 @@ const pesos = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP
 
 export const formatPesos = (amount: number) => pesos.format(amount)
 
-export const formatApproxPrice = (price: number | null) =>
-  price === null ? 'Precio variable' : `${pesos.format(price)} aprox.`
+/** El precio del regalo o, si no tiene uno fijo, el de su opción más barata. */
+export const describePrice = ({ approxPrice, purchaseOptions }: Pick<PublicGift, 'approxPrice' | 'purchaseOptions'>) => {
+  if (approxPrice !== null) return `${pesos.format(approxPrice)} aprox.`
+  const prices = purchaseOptions.flatMap(({ price }) => price ?? [])
+  return prices.length > 0 ? `Desde ${pesos.format(Math.min(...prices))}` : 'Precio variable'
+}

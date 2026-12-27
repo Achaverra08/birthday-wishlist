@@ -90,7 +90,7 @@ test('datos inválidos y metas de ahorro no se apartan', async () => {
   const gift = await newGift()
   for (const bad of ['hola mundo', '123', '', 'a@b']) assert.equal(await reserve(gift, bad), 'invalid_data')
   assert.equal(await reserve(await newGift('savings_goal=914000'), phone()), 'unavailable')
-  await assert.rejects(pool.query("insert into gifts (name, purchase_url) values ('x', 'javascript:alert(1)')"), { code: '23514' })
+  await assert.rejects(pool.query("insert into gifts (name, purchase_options) values ('x', '[{\"label\":\"x\",\"url\":\"javascript:alert(1)\"}]')"), { code: '23514' })
 })
 test('el administrador ve, libera, recibe, guarda y elimina', async () => {
   const gift = await newGift(), contact = phone(); await reserve(gift, contact)

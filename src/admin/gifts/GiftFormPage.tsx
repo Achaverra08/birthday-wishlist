@@ -5,12 +5,13 @@ import { ConfirmButton } from '../../design-system/ConfirmButton'
 import { CheckField, SelectField, TextArea, TextField } from '../../design-system/Field'
 import { PRIORITIES, type AdminGift, type GiftDraft, type Priority } from '../../wishlist/model'
 import { useAdminWishlist } from '../../wishlist/WishlistContext'
+import { PurchaseOptionsEditor } from './PurchaseOptionsEditor'
 import { PhotoPicker } from './PhotoPicker'
 import { SavingsFields } from './SavingsFields'
 import { SpecsEditor } from './SpecsEditor'
 
 const emptyDraft: GiftDraft = {
-  name: '', description: '', approxPrice: null, specs: [], purchaseUrl: null,
+  name: '', description: '', approxPrice: null, specs: [], purchaseOptions: [],
   categoryId: null, priority: 'medium', photos: [], savings: null, isPublished: true,
 }
 
@@ -56,10 +57,8 @@ export const GiftFormPage = () => {
         <TextField label="Nombre" required maxLength={120} value={draft.name} onChange={(e) => change({ name: e.target.value })} />
         <TextArea label="Descripción" maxLength={1000} value={draft.description} onChange={(e) => change({ description: e.target.value })} />
         <div className="grid gap-6 sm:grid-cols-2">
-          <TextField label="Precio aproximado" hint="En pesos. Déjalo vacío si no lo sabes." type="number" inputMode="numeric" min={0} step={1}
+          <TextField label="Precio aproximado" hint="Déjalo vacío para mostrar el de la tienda más barata." type="number" inputMode="numeric" min={0} step={1}
             value={draft.approxPrice ?? ''} onChange={(e) => change({ approxPrice: e.target.value === '' ? null : Number(e.target.value) })} />
-          <TextField label="Enlace de compra" type="url" pattern="https?://.+" placeholder="https://"
-            value={draft.purchaseUrl ?? ''} onChange={(e) => change({ purchaseUrl: e.target.value || null })} />
           <SelectField label="Categoría" value={draft.categoryId ?? ''} onChange={(e) => change({ categoryId: e.target.value || null })}>
             <option value="">Sin categoría</option>
             {categories.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
@@ -68,6 +67,7 @@ export const GiftFormPage = () => {
             {PRIORITIES.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
           </SelectField>
         </div>
+        <PurchaseOptionsEditor options={draft.purchaseOptions} onChange={(purchaseOptions) => change({ purchaseOptions })} />
         <SavingsFields savings={draft.savings} canEnable={gift?.status !== 'reserved'} onChange={(savings) => change({ savings })} />
         <PhotoPicker photos={draft.photos} giftName={draft.name} onChange={(photos) => change({ photos })} />
         <SpecsEditor specs={draft.specs} onChange={(specs) => change({ specs })} />
