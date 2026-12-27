@@ -1,25 +1,20 @@
 /**
- * Ritmo de fiesta original, hecho con Web Audio y sin archivos: dembow, bajo, acordes y una melodía corta.
+ * Ritmo de fiesta original que dura lo mismo que el confeti de entrada, hecho con Web Audio y sin archivos: dembow, bajo, acordes y una melodía corta.
  */
 const STEP = 60 / 98 / 4
-const BARS = 16
 const LEAD_IN = 0.3
 
 const harmony = [
   { root: 41, chord: [65, 69, 72] },
   { root: 43, chord: [67, 71, 74] },
-  { root: 45, chord: [69, 72, 76] },
-  { root: 48, chord: [67, 72, 76] },
 ]
 const bassSteps = [0, 3, 6, 8, 11, 14]
 const chordSteps = [2, 6, 10, 13]
 
-/** Dos compases de pregunta y dos de respuesta: [paso, nota, pasos que dura]. */
+/** Melodía de los dos compases: [paso, nota, pasos que dura]. */
 const riff = [
   [0, 81, 2], [3, 79, 2], [6, 76, 2], [8, 77, 3], [12, 76, 2], [14, 77, 2],
   [16, 79, 3], [19, 77, 2], [22, 74, 4], [28, 74, 2], [30, 76, 2],
-  [32, 81, 2], [35, 79, 2], [38, 76, 2], [40, 72, 3], [44, 74, 2], [46, 76, 2],
-  [48, 79, 3], [51, 76, 3], [54, 84, 6],
 ] as const
 
 const frequency = (pitch: number) => 440 * 2 ** ((pitch - 69) / 12)
@@ -104,20 +99,17 @@ export const scheduleParty = (audio: BaseAudioContext, from: number) => {
   band.pop(from)
   band.pop(from + 0.12)
 
-  Array.from({ length: BARS / 4 }, () => harmony).flat().forEach(({ root, chord }, bar) => {
+  harmony.forEach(({ root, chord }, bar) => {
     const first = bar * 16
-    const isBreak = bar === 7
-    if (bar % 8 === 0) band.crash(at(first))
-    for (const beat of [0, 4, 8, 12]) if (!isBreak || beat === 0) band.kick(at(first + beat))
+    if (bar === 0) band.crash(at(first))
+    for (const beat of [0, 4, 8, 12]) band.kick(at(first + beat))
     for (const step of [3, 6, 11, 14]) band.snare(at(first + step))
     for (let step = 0; step < 16; step += 1) band.shaker(at(first + step), step % 4 === 2)
     for (const step of bassSteps) band.bass(at(first + step), root)
     for (const step of chordSteps) band.stab(at(first + step), chord)
   })
-  for (let phrase = 0; phrase < BARS / 4; phrase += 1) {
-    for (const [step, pitch, length] of riff) band.lead(at(phrase * 64 + step), pitch, length * STEP)
-  }
-  const last = at(BARS * 16)
+  for (const [step, pitch, length] of riff) band.lead(at(step), pitch, length * STEP)
+  const last = at(harmony.length * 16)
   band.kick(last)
   band.crash(last)
   band.stab(last, [60, 64, 67, 72])

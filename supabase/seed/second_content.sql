@@ -35,7 +35,7 @@ update public.gifts set approx_price = 149990 where name = 'Termo Owala FreeSip'
 update public.wishlist_settings set intro = 'Me voy para Medellín el 15 de enero.';
 update public.gifts set description = 'En la tienda Rambler lo pueden conseguir más económico, pero no encontré el enlace.' where name = 'Cojín relajante de cuello Rambler';
 insert into public.gifts (name, description, approx_price, specs, purchase_options, category_id, priority, is_published, position)
-select v.name, 'Me pagas unas trenzas en Medellín y yo saco la cita. Hay dos para regalar.', 100000,
+select v.name, 'Me pagas unas trenzas en Medellín y yo saco la cita. Hay dos para regalar.', 50000,
   '[{"label":"Estilo","value":"Cornrows hacia atrás"}]',
   '[{"label":"Salones de trenzas en Medellín, Fresha","url":"https://fresha.com/lp/en/tt/hair-styling-for-afro-hair/in/co-medell%C3%ADn","price":null}]',
   c.id, 'medium', true, v.position
