@@ -34,3 +34,11 @@ select g.id, v.url, v.alt, 1 from (values
 update public.gifts set approx_price = 149990 where name = 'Termo Owala FreeSip';
 update public.wishlist_settings set intro = 'Me voy para Medellín el 15 de enero.';
 update public.gifts set description = 'En la tienda Rambler lo pueden conseguir más económico, pero no encontré el enlace.' where name = 'Cojín relajante de cuello Rambler';
+insert into public.gifts (name, description, approx_price, specs, purchase_options, category_id, priority, is_published, position)
+select v.name, 'Me pagas unas trenzas en Medellín y yo saco la cita. Hay dos para regalar.', 100000,
+  '[{"label":"Estilo","value":"Cornrows hacia atrás"}]',
+  '[{"label":"Salones de trenzas en Medellín, Fresha","url":"https://fresha.com/lp/en/tt/hair-styling-for-afro-hair/in/co-medell%C3%ADn","price":null}]',
+  c.id, 'medium', true, v.position
+from (values ('Sesión de trenzas, la primera', 19), ('Sesión de trenzas, la segunda', 20)) as v (name, position) join public.categories c on c.name = 'Cabello';
+insert into public.gift_photos (gift_id, url, alt, position)
+select id, 'https://images.unsplash.com/photo-1481385694031-f2b14f8621d5?fm=jpg&q=80&w=1000&h=1000&fit=crop&crop=focalpoint&fp-x=0.54&fp-y=0.47&fp-z=1.7', 'Cabello con trenzas', 1 from public.gifts where name like 'Sesión de trenzas%';
