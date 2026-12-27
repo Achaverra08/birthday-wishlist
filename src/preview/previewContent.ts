@@ -6,9 +6,9 @@ import type { AdminGift, Category, PaymentMethod, WishlistSettings } from '../wi
  * Los corchetes marcan lo que falta. Precios consultados el 26 de diciembre de 2026.
  */
 export const previewSettings: WishlistSettings = {
-  title: 'La lista de Andrés',
-  intro: 'Cumpleaños el [fecha]',
-  message: '[Tu mensaje de cumpleaños: dos o tres frases tuyas para quien abre la lista.]',
+  title: '¡Es mi cumpleaños!',
+  intro: '',
+  message: 'Soy Andrés, y este año estreno casa, metas y futuro.',
 }
 
 export const previewCategories: Category[] = [

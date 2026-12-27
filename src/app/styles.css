@@ -38,6 +38,11 @@
   /* Luz cálida que cae sobre la portada, como la de una vitrina. */
   .showcase-light { background: radial-gradient(90rem 34rem at 50% -14rem, rgb(198 161 91 / 0.24), transparent 70%); }
 
+  /* Letras de papel metálico para la portada. */
+  .foil-title { background: linear-gradient(105deg, #c6a15b, #f8e6b8 28%, #c6a15b 46%, #fff6dc 60%, #b98f45 78%, #f3d891); background-size: 220% 100%; background-clip: text; color: transparent; padding-bottom: 0.12em; }
+
+  .cover-phrase { font-weight: 500; font-variation-settings: 'opsz' 11; }
+
   .lit-surface { background: linear-gradient(160deg, #1f1d19, var(--color-surface) 45%); }
 
   /* Botones: el dorado entra desde la izquierda; en el principal cruza un reflejo. */
@@ -68,6 +73,11 @@
   .enter-last { animation-delay: 0.34s; }
 
   /* Lo que aún no se ha visto espera un poco abajo; la foto termina de asentarse al aparecer. */
+  .foil-title { animation: rise 0.9s var(--ease-settle) backwards, foil 9s ease-in-out infinite alternate; }
+  .balloon { animation: float 6s ease-in-out infinite alternate; }
+  .flame { transform-box: fill-box; transform-origin: 50% 90%; animation: flicker 0.9s ease-in-out infinite alternate; }
+  .smoke { animation: smoke 1.8s ease-out both; }
+
   .reveal[data-seen='false'] { opacity: 0; translate: 0 28px; }
   .reveal { transition: opacity 0.8s var(--ease-settle), translate 0.8s var(--ease-settle); }
   .reveal[data-seen='false'] .gift-image { scale: 1.1; }
@@ -89,6 +99,10 @@
   ::view-transition-new(root) { animation: fade-in 0.4s ease-out both; }
 }
 
+@keyframes foil { to { background-position: 100% 0; } }
+@keyframes float { to { transform: translateY(-14px) rotate(1.2deg); } }
+@keyframes flicker { from { transform: scale(0.96, 0.94) rotate(-2deg); } to { transform: scale(1.03, 1.07) rotate(2deg); } }
+@keyframes smoke { from { opacity: 0.9; transform: translateY(10px); } to { opacity: 0; transform: translateY(-46px); } }
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes dialog-in { from { opacity: 0; transform: translateY(32px) scale(0.985); } }
@@ -98,5 +112,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .spark { display: none; }
+  .spark, .smoke { display: none; }
 }

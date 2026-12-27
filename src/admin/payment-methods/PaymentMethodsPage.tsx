@@ -27,7 +27,7 @@ export const PaymentMethodsPage = () => {
               <Button look="quiet" onClick={() => setEditing(method.id)}>Editar</Button>
             </div>
           ))}
-        {paymentMethods.length === 0 && editing !== 'new' && <p className="pt-6 text-lg">Sin cuentas, la sección de dinero no aparece en la lista pública.</p>}
+        {paymentMethods.length === 0 && editing !== 'new' && <p className="pt-6 text-lg">Sin cuentas, la lista les pide a tus invitados que te escriban.</p>}
       </div>
     </div>
   )

@@ -13,7 +13,7 @@ export const MoneyGifts = ({ methods }: { methods: PaymentMethod[] }) => (
     <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-18 md:grid-cols-[2fr_3fr] md:gap-16">
       <div className="flex flex-col gap-4">
         <h2 className="text-4xl leading-tight md:text-5xl">También puedes regalarme dinero</h2>
-        <p className="max-w-[38ch] text-muted">Si prefieres que yo elija, copia estos datos en la aplicación de tu banco.</p>
+        <p className="max-w-[38ch] text-muted">{methods.length > 0 ? 'Si prefieres que yo elija, copia estos datos en la aplicación de tu banco.' : 'Si prefieres que yo elija, escríbeme y te paso los datos de mi cuenta.'}</p>
       </div>
       <div className="flex flex-col gap-12">
         {methods.map((method) => (

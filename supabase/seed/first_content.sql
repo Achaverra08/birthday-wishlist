@@ -1,5 +1,5 @@
 -- Contenido inicial de Andrés. Se ejecuta una sola vez, después de las migraciones.
-insert into public.wishlist_settings (title) values ('La lista de Andrés');
+insert into public.wishlist_settings (title, message) values ('¡Es mi cumpleaños!', 'Soy Andrés, y este año estreno casa, metas y futuro.');
 
 insert into public.categories (name, intro, has_own_section, position) values
   ('Mi nuevo capítulo', 'Me voy a vivir solo. Esto me ayuda a empezar.', true, 1),

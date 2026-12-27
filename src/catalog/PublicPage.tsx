@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { Reveal } from '../design-system/Reveal'
 import { Button } from '../design-system/Button'
 import { MoneyGifts } from '../money-gifts/MoneyGifts'
+import { BirthdayCover } from '../cover/BirthdayCover'
 import { ReservationDialog } from '../reservation/ReservationDialog'
 import { ShareOnWhatsApp } from '../sharing/ShareOnWhatsApp'
 import type { PublicGift } from '../wishlist/model'
@@ -36,13 +37,8 @@ export const PublicPage = () => {
   return (
     <div className="showcase-light bg-no-repeat">
       <div className="mx-auto max-w-[1240px] px-6">
-        <header className="flex flex-col gap-8 pt-24 pb-16 md:pt-36 md:pb-24">
-          <h1 className="enter max-w-[14ch] text-[clamp(3.5rem,11vw,8.5rem)] leading-[0.98] tracking-[-0.02em]">{settings.title}</h1>
-          <div className="enter enter-later flex flex-col gap-3">
-            {settings.message && <p className="max-w-[46ch] text-xl text-champagne whitespace-pre-line">{settings.message}</p>}
-            {settings.intro && <p className="text-muted">{settings.intro}</p>}
-          </div>
-        </header>
+        <BirthdayCover settings={settings} />
+        <div id="regalos" className="scroll-mt-6" />
         <CatalogFilters filter={filter} categories={categories} summary={summarize(shown)} onChange={applyFilter} />
         <main className="flex flex-col gap-24 pt-14 pb-28 md:gap-32">
           {gifts.length === 0 && <p className="text-lg">Todavía no hay regalos en la lista. Vuelve pronto.</p>}
@@ -65,7 +61,7 @@ export const PublicPage = () => {
           ))}
         </main>
       </div>
-      {paymentMethods.length > 0 && <MoneyGifts methods={paymentMethods} />}
+      <MoneyGifts methods={paymentMethods} />
       <footer className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-8 gap-y-4 px-6 pt-16 pb-20">
         <p className="font-display text-3xl">¿Conoces a alguien que quiera ver la lista?</p>
         <ShareOnWhatsApp title={settings.title} />
