@@ -15,7 +15,7 @@ export const GiftFeature = ({ gift, categoryName, canContribute, isMirrored, onC
         <GiftPhoto photo={gift.photos[0]} shape="aspect-square md:aspect-auto md:min-h-[min(46vw,580px)]" tied={!gift.isAvailable} />
       </div>
       <div className="flex flex-col justify-center gap-6 p-6 sm:p-10 lg:p-14">
-        <Availability isAvailable={gift.isAvailable} isSavingsGoal={gift.savings !== null} />
+        <Availability isAvailable={gift.isAvailable} savings={gift.savings} />
         <div className="flex flex-col gap-3">
           <h3 className="text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.05] break-words">{gift.name}</h3>
           {!gift.savings && <p className="text-xl text-champagne tabular-nums">{describePrice(gift)}</p>}

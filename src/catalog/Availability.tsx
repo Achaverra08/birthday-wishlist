@@ -1,7 +1,11 @@
-interface Props { isAvailable: boolean; isSavingsGoal: boolean }
+import { isGoalMet } from '../savings/SavingsGoal'
+import type { Savings } from '../wishlist/model'
 
-const labelOf = ({ isAvailable, isSavingsGoal }: Props) => {
-  if (isSavingsGoal) return isAvailable ? 'Recibe aportes' : 'Ya lo recibí'
+interface Props { isAvailable: boolean; savings: Savings | null }
+
+const labelOf = ({ isAvailable, savings }: Props) => {
+  if (savings && !isAvailable) return 'Ya lo recibí'
+  if (savings) return isGoalMet(savings) ? 'Completo' : 'Recibe aportes'
   return isAvailable ? 'Disponible' : 'Ya apartado'
 }
 
