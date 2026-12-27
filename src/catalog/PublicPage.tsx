@@ -62,6 +62,10 @@ export const PublicPage = () => {
         </main>
       </div>
       <MoneyGifts methods={paymentMethods} />
+      <Reveal className="mx-auto flex max-w-[1240px] flex-col items-center gap-4 px-6 pt-24 text-center">
+        <p className="foil-title font-display text-[clamp(3.2rem,12vw,7rem)] leading-[1.1]">Los amo</p>
+        <p className="max-w-[36ch] text-lg text-muted">Gracias por estar en mi vida. Con o sin regalo, ustedes ya son lo mejor de mi cumpleaños.</p>
+      </Reveal>
       <footer className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-x-8 gap-y-4 px-6 pt-16 pb-20">
         <p className="font-display text-3xl">¿Conoces a alguien que quiera ver la lista?</p>
         <ShareOnWhatsApp title={settings.title} />

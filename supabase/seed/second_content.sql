@@ -32,3 +32,5 @@ select g.id, v.url, v.alt, 1 from (values
   ('Shaker para el gym', 'https://contents.mediadecathlon.com/p2869091/k$af1f598b8b36b08aa55888a5e9bbeee5/picture.jpg?format=auto&f=1000x0', 'Shaker negro de 700 ml')
 ) as v (name, url, alt) join public.gifts g on g.name = v.name;
 update public.gifts set approx_price = 149990 where name = 'Termo Owala FreeSip';
+update public.wishlist_settings set intro = 'Me voy para Medellín el 15 de enero.';
+update public.gifts set description = 'En la tienda Rambler lo pueden conseguir más económico, pero no encontré el enlace.' where name = 'Cojín relajante de cuello Rambler';

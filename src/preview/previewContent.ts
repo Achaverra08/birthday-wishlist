@@ -7,8 +7,8 @@ import type { AdminGift, Category, PaymentMethod, WishlistSettings } from '../wi
  */
 export const previewSettings: WishlistSettings = {
   title: '¡Es mi cumpleaños!',
-  intro: '',
-  message: '',
+  intro: 'Me voy para Medellín el 15 de enero.',
+  message: 'Cumplo yo, escoges tú.',
 }
 
 export const previewCategories: Category[] = [
