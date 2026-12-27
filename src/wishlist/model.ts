@@ -51,6 +51,8 @@ export interface PaymentMethod {
   isVisible: boolean
 }
 
+export interface VisitTotals { total: number; today: number }
+
 export interface WishlistSettings { title: string; intro: string; message: string }
 
 export const PRIORITIES: { value: Priority; label: string; heading: string }[] = [

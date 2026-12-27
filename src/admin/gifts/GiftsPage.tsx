@@ -13,7 +13,7 @@ const filters: { value: GiftStatus | 'all'; label: string }[] = [
 ]
 
 export const GiftsPage = () => {
-  const { gifts } = useAdminWishlist()
+  const { gifts, visits } = useAdminWishlist()
   const [filter, setFilter] = useState<GiftStatus | 'all'>('all')
   const matching = (value: GiftStatus | 'all') => gifts.filter(({ status }) => value === 'all' || status === value)
   const shown = matching(filter)
@@ -22,6 +22,10 @@ export const GiftsPage = () => {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-[2.75rem] leading-tight">Regalos</h1>
         <Link to="/admin/regalos/nuevo" className={buttonClass('primary')}>Agregar regalo</Link>
+      </div>
+      <div className="flex flex-col gap-1">
+        <p className="text-lg"><strong className="font-semibold text-gold">{visits.total} {visits.total === 1 ? 'visita' : 'visitas'}</strong>, {visits.today} hoy</p>
+        <p className="text-muted">Cada celular o computador cuenta una vez al día. Donde tengas la sesión abierta no cuenta.</p>
       </div>
       <div className="flex flex-wrap gap-2">
         {filters.map(({ value, label }) => (

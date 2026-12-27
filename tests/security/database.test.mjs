@@ -111,6 +111,13 @@ test('el administrador ve, libera, recibe, guarda y elimina', async () => {
   assert.ok((await admin("select save_gift(null, $1, '[]') id", [draft])).rows[0].id)
   await admin('delete from gifts where id = $1', [gift]); assert.equal(await state(), undefined)
 })
+test('cualquiera suma una visita, solo el administrador ve el total', async () => {
+  const totals = async () => (await admin('select visit_totals() t')).rows[0].t
+  const before = await totals()
+  await Promise.all([1, 2, 3].map(() => anon('select count_visit()')))
+  assert.deepEqual(await totals(), { total: before.total + 3, today: before.today + 3 })
+  await denied(anon('select visit_totals()')); await denied(anon('select * from private.daily_visits'))
+})
 test('los avisos en vivo no llevan datos personales y solo se escuchan en su canal', async () => {
   const { rows } = await pool.query('select distinct jsonb_object_keys(payload) k from realtime.messages order by 1')
   assert.deepEqual(rows.map(({ k }) => k), ['gift_id', 'is_available'])

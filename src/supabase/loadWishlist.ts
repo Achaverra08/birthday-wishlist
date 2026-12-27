@@ -1,4 +1,5 @@
 import { supabase } from './client'
+import type { VisitTotals } from '../wishlist/model'
 import {
   ADMIN_GIFT_COLUMNS, CATEGORY_COLUMNS, GIFT_COLUMNS, PAYMENT_COLUMNS, toAdminGift, toCategory, toPaymentMethod, toPublicGift,
   type AdminGiftRowData, type CategoryRowData, type GiftRowData, type PaymentRowData,
@@ -34,14 +35,16 @@ export const loadPublicWishlist = async () => {
 }
 
 export const loadAdminWishlist = async () => {
-  const [common, gifts, payments] = await Promise.all([
+  const [common, gifts, payments, visits] = await Promise.all([
     loadCommon(),
     supabase.from('gifts').select(ADMIN_GIFT_COLUMNS).order('position'),
     supabase.from('payment_methods').select(PAYMENT_COLUMNS).order('position'),
+    supabase.rpc('visit_totals'),
   ])
   return {
     ...common,
     gifts: unwrap<AdminGiftRowData[]>(gifts).map(toAdminGift),
     paymentMethods: unwrap<PaymentRowData[]>(payments).map(toPaymentMethod),
+    visits: unwrap<VisitTotals>(visits),
   }
 }

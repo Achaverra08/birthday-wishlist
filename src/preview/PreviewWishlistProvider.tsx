@@ -25,6 +25,7 @@ export const PreviewWishlistProvider = ({ children }: { children: ReactNode }) =
     const drop = <T extends { id: string }>(id: string) => (all: T[]) => all.filter((item) => item.id !== id)
     return {
       settings, categories, gifts, paymentMethods,
+      visits: { total: 23, today: 4 },
       saveGift: (id, draft) => done(() => setGifts((all) => {
         const current = all.find((gift) => gift.id === id)
         return upsert(all, {
@@ -52,6 +53,7 @@ export const PreviewWishlistProvider = ({ children }: { children: ReactNode }) =
     settings, categories,
     gifts: gifts.filter((gift) => gift.isPublished).map(toPublicGift),
     paymentMethods: paymentMethods.filter((method) => method.isVisible),
+    countVisit: () => {},
     reserveGift: async (id, _requestId, guest) => {
       if (gifts.find((gift) => gift.id === id)?.status !== 'available') return 'unavailable'
       setGifts((all) => all.map((gift) => (gift.id === id ? { ...gift, status: 'reserved', reservation: guest } : gift)))

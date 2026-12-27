@@ -19,7 +19,7 @@ const summarize = (gifts: PublicGift[]) => {
 }
 
 export const PublicPage = () => {
-  const { settings, categories, gifts, paymentMethods } = usePublicWishlist()
+  const { settings, categories, gifts, paymentMethods, countVisit } = usePublicWishlist()
   const [filter, setFilter] = useState(NO_FILTER)
   const [chosen, setChosen] = useState<PublicGift | null>(null)
 
@@ -37,7 +37,7 @@ export const PublicPage = () => {
   return (
     <div className="showcase-light bg-no-repeat">
       <div className="mx-auto max-w-[1240px] px-6">
-        <BirthdayCover settings={settings} />
+        <BirthdayCover settings={settings} onEnter={countVisit} />
         <div id="regalos" className="scroll-mt-6" />
         <CatalogFilters filter={filter} categories={categories} summary={summarize(shown)} onChange={applyFilter} />
         <main className="flex flex-col gap-24 pt-14 pb-28 md:gap-32">

@@ -7,7 +7,7 @@ import { PartyEntrance } from './PartyEntrance'
 import { playParty, stopParty } from './partyMusic'
 import { burstFrom, openWithConfetti } from './throwConfetti'
 
-export const BirthdayCover = ({ settings }: { settings: WishlistSettings }) => {
+export const BirthdayCover = ({ settings, onEnter }: { settings: WishlistSettings; onEnter: () => void }) => {
   const [lit, setLit] = useState(true)
   const [hasEntered, setHasEntered] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -30,6 +30,7 @@ export const BirthdayCover = ({ settings }: { settings: WishlistSettings }) => {
     opening.current = new AbortController()
     void openWithConfetti(opening.current.signal)
     startMusic()
+    onEnter()
   }
 
   const celebrate = () => {

@@ -28,7 +28,7 @@ with sync_playwright() as p:
         a.get_by_label('Correo').fill(mail); a.get_by_label('Contraseña').fill(pw); a.get_by_role('button', name='Iniciar sesión').click()
     login('admin@ejemplo.test', 'otra'); a.get_by_text('no coinciden').wait_for()
     login('intruso@ejemplo.test', 'clave-de-prueba'); a.get_by_text('no administra').wait_for()
-    login('admin@ejemplo.test', 'clave-de-prueba'); a.get_by_text('Invitada de prueba').wait_for(); a.screenshot(path='/tmp/e_panel.png')
+    login('admin@ejemplo.test', 'clave-de-prueba'); a.get_by_text('Invitada de prueba').wait_for(); print('visitas:', a.get_by_text('hoy').inner_text()); a.screenshot(path='/tmp/e_panel.png')
     a.get_by_role('button', name='Liberar').click(); a.get_by_role('dialog').get_by_role('button', name='Liberar').click(); a.get_by_role('button', name='Apartados, 0').wait_for()
     a.get_by_role('button', name='Marcar recibido').last.click(); a.get_by_role('button', name='Deshacer recibido').click(); a.get_by_role('button', name='Recibidos, 0').wait_for()
     a.get_by_role('link', name='Agregar regalo').click(); a.get_by_label('Nombre', exact=True).fill('Olla de prueba'); a.get_by_label('Categoría').select_option(label='Mi nuevo capítulo')

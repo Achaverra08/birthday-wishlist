@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import type {
-  AdminGift, Category, GiftDraft, GuestDetails, PaymentMethod, PublicGift, ReservationOutcome, WishlistSettings,
+  AdminGift, Category, GiftDraft, GuestDetails, PaymentMethod, PublicGift, ReservationOutcome, VisitTotals, WishlistSettings,
 } from './model'
 
 /** Lo que ve y puede hacer un invitado. */
@@ -9,6 +9,7 @@ export interface PublicWishlist {
   categories: Category[]
   gifts: PublicGift[]
   paymentMethods: PaymentMethod[]
+  countVisit: () => void
   /** `requestId` identifica el intento: repetirlo no crea otra reserva. */
   reserveGift: (giftId: string, requestId: string, guest: GuestDetails) => Promise<ReservationOutcome>
 }
@@ -19,6 +20,7 @@ export interface AdminWishlist {
   categories: Category[]
   gifts: AdminGift[]
   paymentMethods: PaymentMethod[]
+  visits: VisitTotals
   saveGift: (id: string | null, draft: GiftDraft) => Promise<boolean>
   deleteGift: (id: string) => Promise<boolean>
   releaseReservation: (giftId: string) => Promise<boolean>
