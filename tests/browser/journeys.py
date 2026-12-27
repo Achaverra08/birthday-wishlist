@@ -1,7 +1,7 @@
 """Recorridos completos con la app conectada a la base local. Ver README para levantar los servicios."""
 from playwright.sync_api import sync_playwright
 
-BASE = 'http://localhost:5174'
+BASE = 'http://localhost:5174/birthday-wishlist'
 with sync_playwright() as p:
     b = p.chromium.launch()
     errors = []

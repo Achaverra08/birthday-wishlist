@@ -27,7 +27,7 @@ const RequireAdmin = ({ children }: { children: ReactNode }) => {
 }
 
 export const App = ({ PublicProvider, SessionProvider, AdminProvider }: Providers) => (
-  <BrowserRouter>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <Routes>
       <Route path="/" element={<PublicProvider><PublicPage /></PublicProvider>} />
       <Route path="/admin" element={<SessionProvider><Outlet /></SessionProvider>}>

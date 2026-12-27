@@ -1,6 +1,6 @@
 # Birthday Wishlist
 
-Lista de regalos con reservas, metas de ahorro y panel privado. React, TypeScript, Tailwind, Supabase y Vercel.
+Lista de regalos con reservas, metas de ahorro y panel privado. React, TypeScript, Tailwind, Supabase y GitHub Pages.
 
 ## Ver el diseño sin base de datos
 
@@ -22,9 +22,11 @@ Los cambios viven en memoria y se pierden al recargar.
 
 Ninguna variable es secreta. La clave secreta de Supabase no se usa en este proyecto.
 
-## Publicar en Vercel
+## Publicar
 
-Importa el repositorio y publica. La dirección y la clave publicable ya van en `.env.production`; no son secretas. Después registra la dirección final en Supabase Auth.
+Cada cambio en `main` se publica solo en GitHub Pages: https://achaverra08.github.io/birthday-wishlist/
+
+La dirección y la clave publicable de Supabase van en `.env.production`. No son secretas.
 
 ## Pruebas
 
