@@ -23,11 +23,12 @@ update public.gifts g set purchase_options = o.options::jsonb from (values
 ) as o (name, options) where o.name = g.name;
 insert into public.gifts (name, description, specs, purchase_options, category_id, priority, is_published, position)
 select v.name, v.description, v.specs::jsonb, v.options::jsonb, c.id, v.priority::public.gift_priority, true, v.position from (values
-  ('Termo Owala FreeSip', 'El color de la foto es una referencia.', '[{"label":"Tamaño","value":"710 ml"}]', '[{"label":"Puntos Colombia","url":"https://tiendaonline.motivacion.com.co/owala","price":119900},{"label":"El de la foto, Falabella","url":"https://www.falabella.com.co/falabella-co/product/883634025/termo-owala-acero-inoxidable-710-ml/883634025","price":149990},{"label":"Otros colores, Falabella","url":"https://www.falabella.com.co/falabella-co/brand/OWALA","price":149990}]', 'medium', 17),
+  ('Termo Owala FreeSip', 'El negro completo, por favor.', '[{"label":"Color","value":"Very, Very Dark (negro)"},{"label":"Tamaño","value":"710 ml (24 oz)"}]', '[{"label":"El negro, Mercado Libre","url":"https://www.mercadolibre.com.co/garrafa-owala-freesip-termica-de-acero-inoxidable-24-oz710-ml-color-negro/p/MCO26744548","price":null},{"label":"Ver el modelo exacto, Owala","url":"https://owalalife.com/products/freesip?Color=Very%2C+Very+Dark&Material=Stainless+Steel&Size=24oz","price":null}]', 'medium', 17),
   ('Shaker para el gym', '', '[{"label":"Tamaño","value":"700 ml"}]', '[{"label":"Decathlon, el de la foto","url":"https://www.decathlon.com.co/p/maxi-shaker-con-tamiz-700-ml/360863/c1m8926997","price":65000},{"label":"Decathlon de 500 ml","url":"https://www.decathlon.com.co/p/classic-shaker-con-tamiz-500-ml/360856/c1m8926996","price":55000},{"label":"Más opciones, Falabella","url":"https://www.falabella.com.co/falabella-co/category/CATG36168/Shakers","price":null}]', 'low', 18)
 ) as v (name, description, specs, options, priority, position) join public.categories c on c.name = 'Entrenamiento';
 insert into public.gift_photos (gift_id, url, alt, position)
 select g.id, v.url, v.alt, 1 from (values
-  ('Termo Owala FreeSip', 'https://media.falabella.com.co/falabellaCO/883634025_1/width=1000,height=1000,quality=80,format=webp,fit=pad', 'Termo Owala color arena'),
+  ('Termo Owala FreeSip', 'https://cdn.shopify.com/s/files/1/0439/2537/3087/products/FreeSip-Three-Quarter-24oz-SS-1080x1080-Very-Very-Dark.png?v=1717000536&width=1000', 'Termo Owala negro'),
   ('Shaker para el gym', 'https://contents.mediadecathlon.com/p2869091/k$af1f598b8b36b08aa55888a5e9bbeee5/picture.jpg?format=auto&f=1000x0', 'Shaker negro de 700 ml')
 ) as v (name, url, alt) join public.gifts g on g.name = v.name;
+update public.gifts set approx_price = 149990 where name = 'Termo Owala FreeSip';
