@@ -8,8 +8,8 @@ export const SavingsProgress = ({ savings }: { savings: Savings }) => {
   const missing = Math.max(0, savings.goal - savings.saved)
   return (
     <div className="flex flex-col gap-2">
-      <div role="progressbar" aria-label="Ahorro reunido" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} className="h-2 bg-line">
-        <div className="savings-bar h-full bg-gold" style={{ width: `${percent}%` }} />
+      <div role="progressbar" aria-label="Ahorro reunido" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} className="h-1.5 overflow-hidden rounded-full bg-line">
+        <div className="savings-bar h-full rounded-full bg-gradient-to-r from-gold to-champagne" style={{ width: `${percent}%` }} />
       </div>
       <p className="tabular-nums"><strong className="font-semibold">{formatPesos(savings.saved)}</strong> de {formatPesos(savings.goal)}</p>
       <p className="text-muted">{missing === 0 ? 'Meta cumplida. Gracias.' : `Faltan ${formatPesos(missing)}`}</p>

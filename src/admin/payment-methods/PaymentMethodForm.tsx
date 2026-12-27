@@ -37,7 +37,7 @@ export const PaymentMethodForm = ({ method, onDone }: { method?: PaymentMethod; 
       <div className="flex flex-col gap-2">
         <span className="font-medium">Código QR, opcional</span>
         {draft.qrUrl && <div className="flex items-end gap-3"><img src={draft.qrUrl} alt="Código QR" className="size-32 bg-white object-contain" /><Button look="quiet" onClick={() => change({ qrUrl: null })}>Quitar</Button></div>}
-        <input type="file" aria-label="Subir código QR" accept="image/jpeg,image/png,image/webp" className="text-[15px] text-muted file:mr-4 file:min-h-11 file:rounded file:border file:border-solid file:border-ink file:bg-transparent file:px-4 file:font-medium file:text-ink"
+        <input type="file" aria-label="Subir código QR" accept="image/jpeg,image/png,image/webp" className="text-[15px] text-muted file:mr-4 file:min-h-11 file:rounded file:border file:border-solid file:border-bright file:bg-transparent file:px-4 file:font-medium file:text-bright"
           onChange={(e) => void pickQr(e.target.files?.[0])} />
       </div>
       <CheckField label="Mostrar en la lista pública" checked={draft.isVisible} onChange={(e) => change({ isVisible: e.target.checked })} />

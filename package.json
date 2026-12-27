@@ -11,11 +11,8 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^6.0.0",
     "@fontsource-variable/hanken-grotesk": "^6.0.0",
-    "@fontsource/anton": "^6.0.0",
-    "@fontsource/dela-gothic-one": "^6.0.0",
-    "@fontsource/limelight": "^6.0.0",
-    "@fontsource/marcellus": "^6.0.0",
     "@supabase/supabase-js": "^2.121.0",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",

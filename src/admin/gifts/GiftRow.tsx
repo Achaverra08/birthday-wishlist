@@ -7,8 +7,8 @@ import { useAdminWishlist } from '../../wishlist/WishlistContext'
 
 const statuses = {
   available: { label: 'Disponible', look: '' },
-  reserved: { label: 'Apartado', look: 'text-gold-ink' },
-  received: { label: 'Recibido', look: 'text-[#4f5a45]' },
+  reserved: { label: 'Apartado', look: 'text-champagne' },
+  received: { label: 'Recibido', look: 'text-[#b4c4a4]' },
 }
 
 export const GiftRow = ({ gift }: { gift: AdminGift }) => {

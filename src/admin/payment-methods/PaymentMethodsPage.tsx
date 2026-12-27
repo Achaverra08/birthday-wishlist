@@ -14,7 +14,7 @@ export const PaymentMethodsPage = () => {
         <Button look="primary" disabled={editing === 'new'} onClick={() => setEditing('new')}>Agregar cuenta</Button>
       </div>
       <p className="max-w-prose text-muted">Cualquiera que tenga el enlace de la lista verá estos datos.</p>
-      <div className="border-t border-ink">
+      <div className="border-t border-bright">
         {editing === 'new' && <PaymentMethodForm onDone={done} />}
         {paymentMethods.map((method) => editing === method.id
           ? <PaymentMethodForm key={method.id} method={method} onDone={done} />

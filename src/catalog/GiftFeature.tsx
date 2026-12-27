@@ -1,25 +1,37 @@
 import { Button } from '../design-system/Button'
+import { Reveal } from '../design-system/Reveal'
 import { formatApproxPrice, type PublicGift } from '../wishlist/model'
 import { ContributeAction, SavingsProgress } from '../savings/SavingsGoal'
+import { Availability } from './Availability'
 import { GiftSpecs, StoreLink } from './GiftDetails'
 import { GiftPhoto } from './GiftPhoto'
 
-interface GiftFeatureProps { gift: PublicGift; categoryName?: string; canContribute: boolean; onChoose: () => void }
+interface GiftFeatureProps { gift: PublicGift; categoryName?: string; canContribute: boolean; isMirrored: boolean; onChoose: () => void }
 
-export const GiftFeature = ({ gift, categoryName, canContribute, onChoose }: GiftFeatureProps) => (
-  <article className="gift-feature grid items-start gap-8 md:grid-cols-[3fr_2fr] md:gap-12">
-    <GiftPhoto photo={gift.photos[0]} shape="aspect-[5/4]" tied={!gift.isAvailable} />
-    <div className="flex flex-col gap-5">
-      <div className="flex flex-col gap-2">
-        <h3 className="text-4xl leading-tight break-words">{gift.name}</h3>
-        {!gift.savings && <p className="text-lg tabular-nums">{formatApproxPrice(gift.approxPrice)}</p>}
+export const GiftFeature = ({ gift, categoryName, canContribute, isMirrored, onChoose }: GiftFeatureProps) => (
+  <Reveal>
+    <article className="gift-feature lit-surface grid overflow-hidden rounded-md border border-line md:grid-cols-2">
+      <div className={`grid ${isMirrored ? 'md:order-last' : ''}`}>
+        <GiftPhoto photo={gift.photos[0]} shape="aspect-square md:aspect-auto md:min-h-[min(46vw,580px)]" tied={!gift.isAvailable} />
       </div>
-      {gift.description && <p className="max-w-prose whitespace-pre-line">{gift.description}</p>}
-      <GiftSpecs gift={gift} categoryName={categoryName} />
-      {gift.savings && <SavingsProgress savings={gift.savings} />}
-      {gift.isAvailable
-        ? <div className="flex flex-wrap items-center gap-x-6 gap-y-3">{gift.savings ? <ContributeAction savings={gift.savings} canContribute={canContribute} /> : <Button look="primary" onClick={onChoose}>Apartar este regalo</Button>}<StoreLink url={gift.purchaseUrl} /></div>
-        : <p className="font-medium text-gold-ink">{gift.savings ? 'Ya lo recibí' : 'Ya apartado'}</p>}
-    </div>
-  </article>
+      <div className="flex flex-col justify-center gap-6 p-6 sm:p-10 lg:p-14">
+        <Availability isAvailable={gift.isAvailable} isSavingsGoal={gift.savings !== null} />
+        <div className="flex flex-col gap-3">
+          <h3 className="text-[clamp(2.25rem,4.4vw,3.5rem)] leading-[1.05] break-words">{gift.name}</h3>
+          {!gift.savings && <p className="text-xl text-champagne tabular-nums">{formatApproxPrice(gift.approxPrice)}</p>}
+        </div>
+        {gift.description && <p className="max-w-prose whitespace-pre-line">{gift.description}</p>}
+        <GiftSpecs gift={gift} categoryName={categoryName} />
+        {gift.savings && <SavingsProgress savings={gift.savings} />}
+        {gift.isAvailable && (
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            {gift.savings
+              ? <ContributeAction savings={gift.savings} canContribute={canContribute} />
+              : <Button look="primary" onClick={onChoose}>Apartar este regalo</Button>}
+            <StoreLink url={gift.purchaseUrl} />
+          </div>
+        )}
+      </div>
+    </article>
+  </Reveal>
 )

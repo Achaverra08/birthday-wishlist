@@ -2,18 +2,18 @@ import type { PaymentMethod } from '../wishlist/model'
 import { CopyButton } from './CopyButton'
 
 const Row = ({ label, value, copyAs }: { label: string; value: string; copyAs?: string }) => (
-  <div className="flex items-center gap-4 border-b border-[#45413a] py-4">
-    <div className="min-w-0 flex-1"><dt className="text-sm text-[#cfc8b6]">{label}</dt><dd className="text-lg break-words">{value}</dd></div>
+  <div className="flex items-center gap-4 border-b border-line py-4">
+    <div className="min-w-0 flex-1"><dt className="text-sm text-muted">{label}</dt><dd className="text-lg break-words">{value}</dd></div>
     {copyAs && <CopyButton value={value} what={copyAs} />}
   </div>
 )
 
 export const MoneyGifts = ({ methods }: { methods: PaymentMethod[] }) => (
-  <section id="dinero" className="bg-ink text-ivory">
-    <div className="mx-auto grid max-w-[1168px] gap-10 px-6 py-18 md:grid-cols-[2fr_3fr] md:gap-16">
+  <section id="dinero" className="lit-surface border-y border-line">
+    <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-18 md:grid-cols-[2fr_3fr] md:gap-16">
       <div className="flex flex-col gap-4">
-        <h2 className="text-4xl leading-tight">También puedes regalarme dinero</h2>
-        <p className="max-w-[38ch] text-[#cfc8b6]">Si prefieres que yo elija, copia estos datos en la aplicación de tu banco.</p>
+        <h2 className="text-4xl leading-tight md:text-5xl">También puedes regalarme dinero</h2>
+        <p className="max-w-[38ch] text-muted">Si prefieres que yo elija, copia estos datos en la aplicación de tu banco.</p>
       </div>
       <div className="flex flex-col gap-12">
         {methods.map((method) => (

@@ -83,7 +83,7 @@ export const SupabaseAdminProvider = ({ children }: { children: ReactNode }) => 
   if (!wishlist) return <LoadState failed={failed} onRetry={() => void refresh()} />
   return (
     <AdminWishlistContext value={wishlist}>
-      {problem && <p role="alert" className="sticky top-0 z-10 bg-danger px-6 py-3 text-ivory">{problem}</p>}
+      {problem && <p role="alert" className="sticky top-0 z-10 bg-danger px-6 py-3 text-ground">{problem}</p>}
       {children}
     </AdminWishlistContext>
   )

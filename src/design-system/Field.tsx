@@ -1,6 +1,6 @@
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react'
 
-const control = 'w-full rounded border border-edge bg-white px-3.5 text-base'
+const control = 'w-full rounded border border-edge bg-surface px-3.5 text-base'
 
 const Labelled = ({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) => (
   <label className="flex flex-col gap-1.5">
@@ -23,6 +23,6 @@ export const SelectField = ({ label, hint, ...rest }: Labels & SelectHTMLAttribu
 
 export const CheckField = ({ label, ...rest }: { label: string } & InputHTMLAttributes<HTMLInputElement>) => (
   <label className="flex min-h-11 items-center gap-3">
-    <input type="checkbox" className="size-5 accent-ink" {...rest} />{label}
+    <input type="checkbox" className="size-5 accent-gold" {...rest} />{label}
   </label>
 )

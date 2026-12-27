@@ -13,7 +13,7 @@ export const GiftSpecs = ({ gift, categoryName }: { gift: PublicGift; categoryNa
 }
 
 export const StoreLink = ({ url }: { url: string | null }) => url && (
-  <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-gold-ink">
+  <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-champagne underline decoration-gold/60 underline-offset-4 transition-colors hover:text-gold">
     Ver en la tienda
   </a>
 )

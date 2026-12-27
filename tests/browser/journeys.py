@@ -11,7 +11,7 @@ with sync_playwright() as p:
         return g
     ana, luis = page(), page()
     for g in (ana, luis):
-        g.goto(BASE); g.get_by_role('heading', name='Mi nuevo capítulo').wait_for()
+        g.goto(BASE + '/'); g.get_by_role('heading', name='Mi nuevo capítulo').wait_for()
     ana.screenshot(path='/tmp/e_movil.png', full_page=True)
     print('metas:', ana.get_by_text('Faltan').inner_text(), '|', ana.get_by_role('progressbar').get_attribute('aria-valuenow'), '%')
     def reserve(g, gift, contact):
@@ -35,13 +35,13 @@ with sync_playwright() as p:
     a.get_by_label('Enlace de una foto').fill('https://ejemplo.test/foto.jpg'); a.get_by_role('button', name='Agregar', exact=True).click()
     a.get_by_role('button', name='Guardar regalo').click(); a.get_by_text('Olla de prueba').wait_for()
     a.get_by_role('link', name='Editar').first.click(); a.get_by_label('Ya reunido').fill('600000'); a.screenshot(path='/tmp/e_form.png', full_page=True); a.get_by_role('button', name='Guardar regalo').click(); a.get_by_text('$ 600.000').wait_for()
-    a.get_by_role('link', name='Editar').last.click(); a.get_by_role('button', name='Eliminar regalo').click(); a.get_by_role('dialog').get_by_role('button', name='Eliminar regalo').click(); a.get_by_role('button', name='Todos, 10').wait_for()
+    a.get_by_role('link', name='Editar').last.click(); a.get_by_role('button', name='Eliminar regalo').click(); a.get_by_role('dialog').get_by_role('button', name='Eliminar regalo').click(); a.get_by_role('button', name='Todos, 16').wait_for()
     a.get_by_role('link', name='Datos para dinero').click(); a.get_by_role('button', name='Agregar cuenta').click()
     for l, v in [('Banco o plataforma', 'Banco de prueba'), ('Número de cuenta o celular', '000'), ('Titular', 'Prueba')]: a.get_by_label(l).fill(v)
     a.get_by_role('button', name='Guardar datos').click(); a.get_by_text('Banco de prueba').wait_for()
     a.get_by_role('link', name='Categorías').click(); f = a.get_by_role('form', name='Nueva categoría'); f.get_by_label('Nombre').fill('Tecnología'); f.get_by_role('button').click(); print('repetida:', a.get_by_role('alert').inner_text())
     a.get_by_role('link', name='Título y mensaje').click(); a.get_by_label('Mensaje de cumpleaños').fill('Hola'); a.get_by_role('button', name='Guardar textos').click(); a.get_by_text('Textos guardados').wait_for()
     ana.reload(); ana.get_by_role('link', name='Aportar a la meta').wait_for(); print('aportar y dinero visibles; WhatsApp:', ana.get_by_role('link', name='Compartir por WhatsApp').get_attribute('href'))
-    a.goto(BASE); a.get_by_role('heading', name='Mi nuevo capítulo').wait_for(); a.screenshot(path='/tmp/e_pc.png', full_page=True)
+    a.goto(BASE + '/'); a.get_by_role('heading', name='Mi nuevo capítulo').wait_for(); a.screenshot(path='/tmp/e_pc.png', full_page=True)
     a.goto(BASE + '/admin'); a.get_by_role('button', name='Cerrar sesión').click(); a.get_by_role('heading', name='Panel de la lista').wait_for()
     print('errores', errors)

@@ -15,7 +15,7 @@ export const CopyButton = ({ value, what }: { value: string; what: string }) => 
   }
   return (
     <button type="button" onClick={copy} aria-label={`${labels[state]} ${what}`}
-      className="min-h-11 min-w-[104px] rounded border border-[#cfc8b6] px-4 font-medium transition-colors hover:bg-ivory hover:text-ink">
+      className="min-h-11 min-w-[104px] rounded border border-gold/60 text-champagne px-4 font-medium transition-colors hover:border-gold hover:bg-gold hover:text-ground">
       {labels[state]}
     </button>
   )

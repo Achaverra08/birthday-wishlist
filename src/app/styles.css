@@ -1,17 +1,19 @@
 @import 'tailwindcss';
 
 @theme {
-  --font-display: 'Marcellus', serif;
+  --font-display: 'Bodoni Moda Variable', 'Didot', serif;
   --font-sans: 'Hanken Grotesk Variable', sans-serif;
-  --color-ivory: #fbfaf5;
-  --color-ink: #1c1a17;
-  --color-muted: #6b6557;
-  --color-line: #ddd6c4;
-  --color-edge: #8d8674;
-  --color-photo: #ece7d9;
-  --color-gold: #b88a2b;
-  --color-gold-ink: #7a5a12;
-  --color-danger: #9b2c1f;
+  --color-ground: #090909;
+  --color-surface: #171717;
+  --color-bright: #f7f2e9;
+  --color-muted: #aea595;
+  --color-line: #2e2a23;
+  --color-edge: #7d7361;
+  --color-plinth: #f4eee2;
+  --color-gold: #c6a15b;
+  --color-champagne: #e8dcc4;
+  --color-danger: #f2978a;
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
   --animate-cord-down: cord-down 0.6s ease-out backwards;
   --animate-cord-across: cord-across 0.6s 0.35s ease-out backwards;
   --animate-cord-tie: cord-tie 0.4s 0.85s ease-out backwards;
@@ -21,13 +23,80 @@
 }
 
 @layer base {
-  body { background: var(--color-ivory); color: var(--color-ink); }
-  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; text-wrap: balance; }
+  :root { color-scheme: dark; }
+  body { background: var(--color-ground); color: var(--color-bright); }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 450; font-variation-settings: 'opsz' 20; text-wrap: balance; }
+  /* Un corte óptico menor conserva los trazos finos sobre fondo oscuro. */
+  h3 { font-variation-settings: 'opsz' 12; }
   button, select { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--color-gold-ink); outline-offset: 3px; }
-  dialog::backdrop { background: rgb(28 26 23 / 0.55); }
+  :focus-visible { outline: 2px solid var(--color-champagne); outline-offset: 3px; }
+  ::selection { background: var(--color-gold); color: var(--color-ground); }
+  dialog::backdrop { background: rgb(0 0 0 / 0.78); }
 }
+
+@layer components {
+  /* Luz cálida que cae sobre la portada, como la de una vitrina. */
+  .showcase-light { background: radial-gradient(90rem 34rem at 50% -14rem, rgb(198 161 91 / 0.24), transparent 70%); }
+
+  .lit-surface { background: linear-gradient(160deg, #1f1d19, var(--color-surface) 45%); }
+
+  /* Botones: el dorado entra desde la izquierda; en el principal cruza un reflejo. */
+  .btn { position: relative; isolation: isolate; overflow: hidden; transition: color 0.35s, border-color 0.35s, box-shadow 0.35s, transform 0.2s; }
+  .btn::before { content: ''; position: absolute; z-index: -1; inset: 0; transition: transform 0.45s var(--ease-settle); }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: linear-gradient(180deg, #d4b26f, var(--color-gold)); }
+  .btn-primary::before { inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent); transform: translateX(-130%) skewX(-18deg); }
+  .btn-primary:is(:hover, :focus-visible)::before { transform: translateX(330%) skewX(-18deg); transition-duration: 0.8s; }
+  .btn-primary:hover { box-shadow: 0 8px 32px rgb(198 161 91 / 0.32); }
+  .btn-outline::before { background: var(--color-gold); transform: scaleX(0); transform-origin: left; }
+  .btn-outline:is(:hover, :active)::before { transform: none; }
+  .btn-outline:is(:hover, :active) { color: var(--color-ground); border-color: var(--color-gold); }
+
+  .gift-card { transition: transform 0.5s var(--ease-settle), border-color 0.5s, box-shadow 0.5s; }
+  .gift-image { transition: scale 0.9s var(--ease-settle), opacity 0.5s; }
+  @media (hover: hover) {
+    .gift-card:hover { transform: translateY(-6px); border-color: rgb(198 161 91 / 0.55); box-shadow: 0 24px 60px -18px rgb(0 0 0 / 0.9), 0 0 44px -14px rgb(198 161 91 / 0.35); }
+    :is(.gift-card, .gift-feature):hover .gift-image { scale: 1.05; }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  .enter { animation: rise 0.9s var(--ease-settle) backwards; }
+  .enter-later { animation-delay: 0.18s; }
+  .enter-last { animation-delay: 0.34s; }
+
+  /* Lo que aún no se ha visto espera un poco abajo; la foto termina de asentarse al aparecer. */
+  .reveal[data-seen='false'] { opacity: 0; translate: 0 28px; }
+  .reveal { transition: opacity 0.8s var(--ease-settle), translate 0.8s var(--ease-settle); }
+  .reveal[data-seen='false'] .gift-image { scale: 1.1; }
+  .reveal[data-seen='false'] .savings-bar { transform: scaleX(0); }
+  .savings-bar { transform-origin: left; transition: transform 1.3s 0.35s var(--ease-settle); }
+
+  .availability { animation: status-change 0.5s var(--ease-settle); }
+  .availability-ring { animation: breathe 3.2s ease-out infinite; }
+
+  dialog[open] { animation: dialog-in 0.4s var(--ease-settle); }
+  dialog[open]::backdrop { animation: fade-in 0.4s ease-out; }
+  dialog[data-leaving] { opacity: 0; translate: 0 20px; transition: opacity 0.22s ease-in, translate 0.22s ease-in; }
+  dialog[data-leaving]::backdrop { opacity: 0; transition: opacity 0.22s ease-in; }
+  .step { animation: rise 0.45s var(--ease-settle); }
+
+  .spark { animation: spark 1.5s var(--delay) var(--ease-settle) both; }
+
+  ::view-transition-old(root) { animation: fade-in 0.18s ease-in reverse both; }
+  ::view-transition-new(root) { animation: fade-in 0.4s ease-out both; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(32px) scale(0.985); } }
+@keyframes status-change { from { opacity: 0; transform: translateY(8px); } }
+@keyframes breathe { from { transform: scale(1); opacity: 0.7; } 60%, to { transform: scale(2.8); opacity: 0; } }
+@keyframes spark { from { opacity: 0; transform: translate(0, 0) scale(0.4); } 25% { opacity: 1; } to { opacity: 0; transform: translate(var(--x), var(--y)) scale(1) rotate(220deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .spark { display: none; }
 }

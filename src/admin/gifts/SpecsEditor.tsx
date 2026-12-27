@@ -1,7 +1,7 @@
 import { Button } from '../../design-system/Button'
 import type { GiftSpec } from '../../wishlist/model'
 
-const input = 'h-12 w-full min-w-0 rounded border border-edge bg-white px-3.5'
+const input = 'h-12 w-full min-w-0 rounded border border-edge bg-surface px-3.5'
 
 export const SpecsEditor = ({ specs, onChange }: { specs: GiftSpec[]; onChange: (specs: GiftSpec[]) => void }) => {
   const edit = (index: number, change: Partial<GiftSpec>) =>

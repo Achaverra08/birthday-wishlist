@@ -6,6 +6,10 @@ import { Button } from '../design-system/Button'
 import { TextField } from '../design-system/Field'
 import { formatApproxPrice, type PublicGift, type ReservationOutcome } from '../wishlist/model'
 import { usePublicWishlist } from '../wishlist/WishlistContext'
+import { Celebration } from './Celebration'
+
+/** Lo que tarda la ventana en desvanecerse, igual que en styles.css. */
+const LEAVE_MS = 220
 
 type Step = 'form' | 'sending' | 'failed' | ReservationOutcome
 
@@ -16,7 +20,7 @@ const problems: Partial<Record<Step, string>> = {
 }
 
 const Message = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <div role="status" className="flex flex-col gap-4"><h2 className="text-4xl leading-tight">{title}</h2>{children}</div>
+  <div role="status" className="step flex flex-col gap-4"><h2 className="text-4xl leading-tight">{title}</h2>{children}</div>
 )
 
 interface Props { gift: PublicGift; categoryName?: string; onClose: () => void }
@@ -40,16 +44,22 @@ export const ReservationDialog = ({ gift, categoryName, onClose }: Props) => {
     }
   }
 
-  const close = () => dialog.current?.close()
+  const close = () => {
+    dialog.current?.setAttribute('data-leaving', '')
+    setTimeout(() => dialog.current?.close(), LEAVE_MS)
+  }
   const problem = problems[step]
   const settled = step === 'reserved' || step === 'unavailable'
 
   return (
-    <dialog ref={dialog} onClose={onClose} aria-label={`Apartar ${gift.name}`}
-      className="reservation-dialog m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-ivory text-ink md:m-auto md:h-auto md:max-h-[90dvh] md:max-w-[920px]">
+    <dialog ref={dialog} onClose={onClose} onCancel={(event) => { event.preventDefault(); close() }} aria-label={`Apartar ${gift.name}`}
+      className="m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-surface text-bright md:m-auto md:h-auto md:max-h-[90dvh] md:max-w-[1000px] md:rounded-md md:border md:border-line">
       <div className="grid min-h-full grid-rows-[auto_1fr] md:grid-cols-2 md:grid-rows-1">
-        <GiftPhoto photo={gift.photos[0]} shape="h-64 md:h-full md:min-h-[560px]" tied={step === 'reserved'} animated />
-        <div className="flex flex-col gap-5 p-6 md:p-10">
+        <div className="relative">
+          <GiftPhoto photo={gift.photos[0]} shape="h-80 md:h-full md:min-h-[600px]" tied={step === 'reserved'} animated />
+          {step === 'reserved' && <Celebration />}
+        </div>
+        <div className={`flex flex-col gap-5 p-6 md:p-10 ${settled ? 'md:justify-center' : ''}`}>
           {!settled && <>
             <div className="flex flex-col gap-1">
               <h2 className="text-3xl leading-tight break-words">{gift.name}</h2>
@@ -86,7 +96,7 @@ export const ReservationDialog = ({ gift, categoryName, onClose }: Props) => {
           )}
         </div>
       </div>
-      <button type="button" aria-label="Cerrar" onClick={close} className="absolute top-3 right-3 grid size-11 place-items-center rounded-full bg-ivory">
+      <button type="button" aria-label="Cerrar" onClick={close} className="absolute top-3 right-3 grid size-11 place-items-center rounded-full bg-ground/85 text-champagne transition-colors hover:bg-gold hover:text-ground">
         <X size={20} aria-hidden="true" />
       </button>
     </dialog>

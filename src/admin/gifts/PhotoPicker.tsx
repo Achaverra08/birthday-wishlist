@@ -39,11 +39,11 @@ export const PhotoPicker = ({ photos, giftName, onChange }: Props) => {
         </ul>
       )}
       <input type="file" multiple accept="image/jpeg,image/png,image/webp" aria-label="Subir fotos" onChange={(event) => void upload(event)} disabled={busy}
-        className="text-[15px] text-muted file:mr-4 file:min-h-11 file:rounded file:border file:border-solid file:border-ink file:bg-transparent file:px-4 file:font-medium file:text-ink" />
+        className="text-[15px] text-muted file:mr-4 file:min-h-11 file:rounded file:border file:border-solid file:border-bright file:bg-transparent file:px-4 file:font-medium file:text-bright" />
       <p role="status" className="text-[15px] text-muted">{busy ? 'Subiendo…' : 'JPG, PNG o WebP.'}</p>
       <div className="flex gap-2">
         <input type="url" aria-label="Enlace de una foto" placeholder="O pega el enlace de una foto" value={link} onChange={(e) => setLink(e.target.value)}
-          className="h-12 min-w-0 flex-1 rounded border border-edge bg-white px-3.5" />
+          className="h-12 min-w-0 flex-1 rounded border border-edge bg-surface px-3.5" />
         <Button disabled={!isLinkValid} onClick={addLink}>Agregar</Button>
       </div>
     </fieldset>

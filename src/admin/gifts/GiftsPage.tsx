@@ -26,14 +26,14 @@ export const GiftsPage = () => {
       <div className="flex flex-wrap gap-2">
         {filters.map(({ value, label }) => (
           <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}
-            className="min-h-11 rounded border border-line px-4 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-ivory">
+            className="min-h-11 rounded border border-line px-4 aria-pressed:border-gold aria-pressed:bg-gold aria-pressed:text-ground">
             {label}, {matching(value).length}
           </button>
         ))}
       </div>
       {shown.length === 0
-        ? <p className="border-t border-ink pt-6 text-lg">{gifts.length === 0 ? 'Agrega tu primer regalo para empezar la lista.' : 'No hay regalos en este estado.'}</p>
-        : <ul className="border-t border-ink">{shown.map((gift) => <GiftRow key={gift.id} gift={gift} />)}</ul>}
+        ? <p className="border-t border-bright pt-6 text-lg">{gifts.length === 0 ? 'Agrega tu primer regalo para empezar la lista.' : 'No hay regalos en este estado.'}</p>
+        : <ul className="border-t border-bright">{shown.map((gift) => <GiftRow key={gift.id} gift={gift} />)}</ul>}
     </div>
   )
 }

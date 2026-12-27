@@ -57,7 +57,7 @@ export const CategoriesPage = () => {
       </form>
       {categories.length === 0
         ? <p className="text-lg">Agrega una categoría para que tus invitados puedan filtrar la lista.</p>
-        : <ul className="border-t border-ink">{categories.map((category) => <CategoryRow key={category.id} category={category} />)}</ul>}
+        : <ul className="border-t border-bright">{categories.map((category) => <CategoryRow key={category.id} category={category} />)}</ul>}
     </div>
   )
 }

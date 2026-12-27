@@ -10,7 +10,7 @@ export const ConfirmButton = ({ look = 'quiet', label, question, detail, classNa
   return (
     <>
       <Button look={look} className={className} onClick={() => dialog.current?.showModal()}>{label}</Button>
-      <dialog ref={dialog} aria-label={question} className="m-auto w-[min(26rem,calc(100%-3rem))] bg-ivory p-6 text-ink">
+      <dialog ref={dialog} aria-label={question} className="m-auto w-[min(26rem,calc(100%-3rem))] rounded-md border border-line bg-surface p-6 text-bright">
         <h2 className="text-2xl leading-tight break-words">{question}</h2>
         <p className="mt-3">{detail}</p>
         <div className="mt-6 flex flex-wrap gap-3">
